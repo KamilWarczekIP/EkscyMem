@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.19)
 project(EkscyMem LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets)
-find_package(Qt6 REQUIRED COMPONENTS Core)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Charts)
+find_package(Qt6 REQUIRED COMPONENTS)
 
 qt_standard_project_setup()
 
@@ -19,14 +19,16 @@ target_link_libraries(EkscyMem
     PRIVATE
         Qt::Core
         Qt::Widgets
+        Qt::Charts
 )
 target_link_libraries(EkscyMem PRIVATE Qt6::Core)
 
 include(GNUInstallDirs)
 
 # Visa dla keytheya
+# UWAGA ZMIENIŁEM \\visa64.lib na nivisa64.lib wieęc jak sie nie kompiluję to usuń ni. Dziękuję za uwagę pozdrawiam cieplutko z rodzinką wesołych świąt i mokrego jajka.
 include_directories("C:\\Program Files\\IVI Foundation\\VISA\\Win64\\Include")
-target_link_libraries(EkscyMem PRIVATE "C:\\Program Files\\IVI Foundation\\VISA\\Win64\\Lib_x64\\msc\\visa64.lib")
+target_link_libraries(EkscyMem PRIVATE "C:\\Program Files\\IVI Foundation\\VISA\\Win64\\Lib_x64\\msc\\nivisa64.lib")
 
 
 install(TARGETS EkscyMem
