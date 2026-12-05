@@ -3,6 +3,7 @@
 
 #include "backend.hpp"
 #include <QMainWindow>
+#include <QTimer>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -19,12 +20,22 @@ public:
     ~MainWindow();
 
 private slots:
+    void triggerHigh();
+    void triggerLow();
+
     void on_pushButton_clicked();
 
     void on_checkBox_wlaczone_wymuszenie_checkStateChanged(const Qt::CheckState &arg1);
 
+    void on_spinBox_dlugosc_imp_valueChanged(int arg1);
+
+    void on_spinBox_interwal_valueChanged(int arg1);
+
 private:
     Ui::MainWindow *ui;
     backend backend;
+    QTimer triggerHealthCheck;
+    QTimer triggerImpulseStart;
+    QTimer triggerImpulseDuration;
 };
 #endif // MAINWINDOW_HPP

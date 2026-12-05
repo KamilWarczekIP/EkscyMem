@@ -12,6 +12,7 @@ public:
     explicit backend(QObject *parent = nullptr);
     unsigned long keyseyhehyt_handle;
     unsigned long defaultRM;
+    // bool testConn();
 
     std::string visa_address_keyseyhehyt;
     bool keyseyhehytStatus();

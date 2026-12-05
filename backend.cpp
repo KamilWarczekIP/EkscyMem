@@ -71,7 +71,29 @@ bool backend::keyseyhehytStatus()
     return true;
 
 }
+// bool Backend::testConn()
+// {
+//     ViUInt32 retCount;
+//     ViStatus status;
+//     ViConstBuf instrumentQuery = "*IDN?\n";
+//     status = viOpen(defaultRM, const_cast<ViRsrc>(visa_address_keyseyhehyt.c_str()), VI_NULL, VI_NULL, &keyseyhehyt_handle);
+//     if (status != VI_SUCCESS)
+//     {
+//         fail_cleanup("Nie udalo sie nawiazac polaczniea z keythleyem");
+//         return false;
+//     }
+//     viSetAttribute(keyseyhehyt_handle, VI_ATTR_TMO_VALUE, 1000);
 
+//     status = viWrite(keyseyhehyt_handle, reinterpret_cast<ViConstBuf>(i), command.size(), &retCount);
+//     if (status != VI_SUCCESS)
+//     {
+//         fail_cleanup("Nie udalo sie przeslac skryptu na keythleya");
+//         return false;
+//     }
+
+//     QThread::sleep(std::chrono::nanoseconds(STABLIZE_TIME_NS));
+//     viClose(keyseyhehyt_handle);
+// }
 void backend::fail_cleanup(QString message)
 {
     qDebug() << "Problem: " << message;
