@@ -4,6 +4,7 @@
 #include "backend.hpp"
 #include <QMainWindow>
 #include <QTimer>
+#include <QtCharts>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -18,6 +19,7 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
+    void updateSpectrum(const QList<QPointF> &points);
 
 private slots:
     void triggerHigh();
@@ -37,5 +39,13 @@ private:
     QTimer triggerHealthCheck;
     QTimer triggerImpulseStart;
     QTimer triggerImpulseDuration;
+
+    void generateChart();
+
+    QChart *chart = nullptr;
+    QChartView *chartView = nullptr;
+    QLineSeries *series = nullptr;
+    QValueAxis *axisX = nullptr;
+    QValueAxis *axisY = nullptr;
 };
 #endif // MAINWINDOW_HPP
