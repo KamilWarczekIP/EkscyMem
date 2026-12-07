@@ -127,9 +127,13 @@ void MainWindow::on_checkBox_wlaczone_wymuszenie_checkStateChanged(const Qt::Che
 
     if(arg1 == Qt::CheckState::Checked)
     {
+        measurementNumber = 0;
+        measurementTimer.start();
+
         triggerHealthCheck.stop();
         triggerImpulseDuration.start();
         backend.send("DISP:WIND:STAT ON\n");
+        takeAndSaveMeasurement();
     } else {
         triggerImpulseDuration.stop();
         triggerImpulseStart.stop();
@@ -168,4 +172,32 @@ void MainWindow::on_pushButton_4_clicked()
 {
     spectrometerHandler.captureReferenceSpectrum();
     series->append(spectrometerHandler.getReferenceSpectrum());
+}
+
+//dla testa zainicjowalem natezenie i wygenerowalem kilka punktow
+void MainWindow::takeAndSaveMeasurement()
+{
+    if (!ui->checkBox_wlaczone_wymuszenie->isChecked()) return;
+
+    double voltage = static_cast<double>(ui->spinBox_3amplitudanapiecia->value()) / 1000.0;
+    double current = 0.05;
+    double reactance = (current != 0.0) ? (voltage / current) : 0.0;
+
+    QList<QPointF> spec;
+    if (spectrometerHandler.isConnected()) {
+        if (spectrometerHandler.captureSampleSpectrum()) {
+            spec = spectrometerHandler.getLastSampleSpectrum();
+        }
+    } else {
+        for (int wl = 350; wl <= 355; ++wl) {
+            spec.append(QPointF(wl, 1000.0 + wl));
+        }
+    }
+
+    if (!spec.isEmpty()) {
+        csv.addRow(++measurementNumber, measurementTimer.elapsed(), voltage, current, reactance, spec);
+        updateSpectrum(spec);
+    }
+
+    QTimer::singleShot(50, this, &MainWindow::takeAndSaveMeasurement);
 }

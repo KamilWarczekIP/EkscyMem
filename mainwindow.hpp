@@ -3,9 +3,11 @@
 
 #include "backend.hpp"
 #include "spectrometerhandler.h"
+#include "csvhandler.h"
 #include <QMainWindow>
 #include <QTimer>
 #include <QtCharts>
+#include <QElapsedTimer>
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -25,6 +27,7 @@ public:
 private slots:
     void triggerHigh();
     void triggerLow();
+    void takeAndSaveMeasurement();
 
     void on_pushButton_clicked();
 
@@ -44,11 +47,13 @@ private:
     Ui::MainWindow *ui;
     backend backend;
     SpectrometerHandler spectrometerHandler;
+    csvHandler csv{"pomiary.csv"};
     QTimer triggerHealthCheck;
     QTimer triggerImpulseStart;
     QTimer triggerImpulseDuration;
-
+    QElapsedTimer measurementTimer;
     void generateChart();
+    int measurementNumber = 0;
 
     QChart *chart = nullptr;
     QChartView *chartView = nullptr;

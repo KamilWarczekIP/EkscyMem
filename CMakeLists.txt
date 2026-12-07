@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.19)
 project(EkscyMem LANGUAGES CXX)
 
-find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Charts)
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets Charts Concurrent)
 
 qt_standard_project_setup()
 
@@ -14,6 +14,7 @@ qt_add_executable(EkscyMem
     backend.hpp backend.cpp
     spectrometerhandler.h spectrometerhandler.cpp
     chartcomparator.h chartcomparator.cpp chartcomparator.ui
+    csvhandler.h csvhandler.cpp
 )
 
 target_include_directories(EkscyMem PRIVATE
@@ -27,6 +28,7 @@ target_link_libraries(EkscyMem
         Qt::Charts
         "${CMAKE_CURRENT_SOURCE_DIR}/api/spectrometer/SeaBreeze.lib"
         setupapi
+        Qt6::Concurrent
 )
 
 add_custom_command(TARGET EkscyMem POST_BUILD
