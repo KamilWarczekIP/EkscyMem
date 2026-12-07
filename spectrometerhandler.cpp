@@ -1,4 +1,5 @@
 #include "spectrometerhandler.h"
+#include <qdebug.h>
 
 SpectrometerHandler::SpectrometerHandler(QObject *parent)
     : QObject(parent)
@@ -44,6 +45,7 @@ bool SpectrometerHandler::connectDevice(unsigned long integrationTimeMicros)
     api->spectrometerSetIntegrationTimeMicros(devID, specID, &error, integrationTimeMicros);
 
     pixels = api->spectrometerGetFormattedSpectrumLength(devID, specID, &error);
+    qDebug() << "pixels: " << pixels << "\n";
     if (pixels <= 0 || error != 0) {
         emit errorOccurred("BŁĄD: Nieprawidłowa liczba pikseli spektrometru.");
         api->closeDevice(devID, &error);
@@ -51,12 +53,22 @@ bool SpectrometerHandler::connectDevice(unsigned long integrationTimeMicros)
     }
 
     wavelengths.resize(pixels);
+    rawBuffer.resize(pixels);
+
+    api->spectrometerGetWavelengths(devID, specID, &error, wavelengths.data(), pixels);
+
     darkSpectrum.resize(pixels);
     refSpectrum.resize(pixels);
     sampleSpectrum.resize(pixels);
-    transmittanceSpectrum.assign(pixels, 0.0);
+    transmittanceSpectrum.resize(pixels);
 
-    api->spectrometerGetWavelengths(devID, specID, &error, wavelengths.data(), pixels);
+    for (int i = 0; i < pixels; ++i) {
+        const double wl = wavelengths[i];
+        darkSpectrum[i] = QPointF(wl, 0.0);
+        refSpectrum[i] = QPointF(wl, 0.0);
+        sampleSpectrum[i] = QPointF(wl, 0.0);
+        transmittanceSpectrum[i] = QPointF(wl, 0.0);
+    }
 
     connected = true;
     hasDark = false;
@@ -93,6 +105,13 @@ void SpectrometerHandler::setIntegrationTime(unsigned long micros)
     hasReference = false;
 }
 
+void SpectrometerHandler::fillPointsY(QList<QPointF> &target, const std::vector<double> &source)
+{
+    for (int i = 0; i < pixels; ++i) {
+        target[i].setY(source[i]);
+    }
+}
+
 bool SpectrometerHandler::captureDarkSpectrum()
 {
     if (!connected) {
@@ -101,12 +120,13 @@ bool SpectrometerHandler::captureDarkSpectrum()
     }
 
     int error = 0;
-    api->spectrometerGetFormattedSpectrum(devID, specID, &error, darkSpectrum.data(), pixels);
+    api->spectrometerGetFormattedSpectrum(devID, specID, &error, rawBuffer.data(), pixels);
     if (error != 0) {
         emit errorOccurred(QString("Błąd pomiaru ciemnego tła (kod: %1)").arg(error));
         return false;
     }
 
+    fillPointsY(darkSpectrum, rawBuffer);
     hasDark = true;
     emit statusMessage("Zapisano widmo ciemnego tła (całe spektrum).");
     return true;
@@ -120,14 +140,33 @@ bool SpectrometerHandler::captureReferenceSpectrum()
     }
 
     int error = 0;
-    api->spectrometerGetFormattedSpectrum(devID, specID, &error, refSpectrum.data(), pixels);
+    api->spectrometerGetFormattedSpectrum(devID, specID, &error, rawBuffer.data(), pixels);
     if (error != 0) {
         emit errorOccurred(QString("Błąd pomiaru referencyjnego (kod: %1)").arg(error));
         return false;
     }
 
+    fillPointsY(refSpectrum, rawBuffer);
     hasReference = true;
     emit statusMessage("Zapisano widmo referencyjne (całe spektrum).");
+    return true;
+}
+
+bool SpectrometerHandler::captureSampleSpectrum()
+{
+    if (!connected) {
+        emit errorOccurred("Brak połączenia ze spektrometrem.");
+        return false;
+    }
+
+    int error = 0;
+    api->spectrometerGetFormattedSpectrum(devID, specID, &error, rawBuffer.data(), pixels);
+    if (error != 0) {
+        emit errorOccurred(QString("Błąd odczytu widma (kod: %1)").arg(error));
+        return false;
+    }
+
+    fillPointsY(sampleSpectrum, rawBuffer);
     return true;
 }
 
@@ -146,25 +185,27 @@ double SpectrometerHandler::measureTransmittance(int *outValidPoints)
     }
 
     int error = 0;
-    api->spectrometerGetFormattedSpectrum(devID, specID, &error, sampleSpectrum.data(), pixels);
+    api->spectrometerGetFormattedSpectrum(devID, specID, &error, rawBuffer.data(), pixels);
     if (error != 0) {
         emit errorOccurred(QString("Błąd odczytu widma (kod: %1)").arg(error));
         return -1.0;
     }
 
+    fillPointsY(sampleSpectrum, rawBuffer);
+
     double sumTransmittance = 0.0;
     int validPoints = 0;
 
     for (int i = 0; i < pixels; ++i) {
-        double denominator = refSpectrum[i] - darkSpectrum[i];
+        double denominator = refSpectrum[i].y() - darkSpectrum[i].y();
         if (denominator > 50.0) {
-            double numerator = sampleSpectrum[i] - darkSpectrum[i];
+            double numerator = rawBuffer[i] - darkSpectrum[i].y();
             double T = (numerator / denominator) * 100.0;
-            transmittanceSpectrum[i] = T;
+            transmittanceSpectrum[i].setY(T);
             sumTransmittance += T;
             validPoints++;
         } else {
-            transmittanceSpectrum[i] = 0.0;
+            transmittanceSpectrum[i].setY(0.0);
         }
     }
 

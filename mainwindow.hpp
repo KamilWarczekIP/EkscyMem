@@ -2,6 +2,7 @@
 #define MAINWINDOW_HPP
 
 #include "backend.hpp"
+#include "spectrometerhandler.h"
 #include <QMainWindow>
 #include <QTimer>
 #include <QtCharts>
@@ -33,9 +34,16 @@ private slots:
 
     void on_spinBox_interwal_valueChanged(int arg1);
 
+    void on_pushButton_2_clicked();
+
+    void on_pushButton_3_clicked();
+
+    void on_pushButton_4_clicked();
+
 private:
     Ui::MainWindow *ui;
     backend backend;
+    SpectrometerHandler spectrometerHandler;
     QTimer triggerHealthCheck;
     QTimer triggerImpulseStart;
     QTimer triggerImpulseDuration;

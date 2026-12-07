@@ -2,6 +2,8 @@
 
 #include <QObject>
 #include <QString>
+#include <QList>
+#include <QPointF>
 #include <vector>
 
 #ifdef _MSC_VER
@@ -9,7 +11,6 @@
 #pragma warning(disable: 5040)
 #endif
 
-// niby wywala błąd ale się kompiluje
 #include "api/seabreezeapi/SeaBreezeAPI.h"
 
 #ifdef _MSC_VER
@@ -31,20 +32,23 @@ public:
 
     bool captureDarkSpectrum();
     bool captureReferenceSpectrum();
+    bool captureSampleSpectrum();
 
     double measureTransmittance(int *outValidPoints = nullptr);
 
     const std::vector<double>& getWavelengths() const { return wavelengths; }
-    const std::vector<double>& getDarkSpectrum() const { return darkSpectrum; }
-    const std::vector<double>& getReferenceSpectrum() const { return refSpectrum; }
-    const std::vector<double>& getLastSampleSpectrum() const { return sampleSpectrum; }
-    const std::vector<double>& getTransmittanceSpectrum() const { return transmittanceSpectrum; }
+    const QList<QPointF>& getDarkSpectrum() const { return darkSpectrum; }
+    const QList<QPointF>& getReferenceSpectrum() const { return refSpectrum; }
+    const QList<QPointF>& getLastSampleSpectrum() const { return sampleSpectrum; }
+    const QList<QPointF>& getTransmittanceSpectrum() const { return transmittanceSpectrum; }
 
 signals:
     void statusMessage(const QString &message);
     void errorOccurred(const QString &error);
 
 private:
+    void fillPointsY(QList<QPointF> &target, const std::vector<double> &source);
+
     SeaBreezeAPI *api = nullptr;
     long devID = 0;
     long specID = 0;
@@ -56,8 +60,10 @@ private:
     bool hasReference = false;
 
     std::vector<double> wavelengths;
-    std::vector<double> darkSpectrum;
-    std::vector<double> refSpectrum;
-    std::vector<double> sampleSpectrum;
-    std::vector<double> transmittanceSpectrum;
+    std::vector<double> rawBuffer;
+
+    QList<QPointF> darkSpectrum;
+    QList<QPointF> refSpectrum;
+    QList<QPointF> sampleSpectrum;
+    QList<QPointF> transmittanceSpectrum;
 };

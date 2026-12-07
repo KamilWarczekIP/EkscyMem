@@ -26,6 +26,7 @@ MainWindow::MainWindow(QWidget *parent)
     triggerHealthCheck.setInterval(500);
     triggerHealthCheck.start();
     generateChart();
+
 }
 
 void MainWindow::generateChart()
@@ -151,3 +152,20 @@ void MainWindow::on_spinBox_interwal_valueChanged(int arg1)
 
 }
 
+void MainWindow::on_pushButton_2_clicked()
+{
+    spectrometerHandler.connectDevice(200);
+}
+
+void MainWindow::on_pushButton_3_clicked()
+{
+    spectrometerHandler.captureDarkSpectrum();
+    series->append(spectrometerHandler.getDarkSpectrum());
+}
+
+
+void MainWindow::on_pushButton_4_clicked()
+{
+    spectrometerHandler.captureReferenceSpectrum();
+    series->append(spectrometerHandler.getReferenceSpectrum());
+}
