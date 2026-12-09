@@ -8,6 +8,7 @@
 #include <QTimer>
 #include <QtCharts>
 #include <QElapsedTimer>
+#include "Chart.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui {
@@ -28,8 +29,6 @@ private slots:
     void triggerHigh();
     void triggerLow();
     void takeAndSaveMeasurement();
-
-    void on_pushButton_clicked();
 
     void on_checkBox_wlaczone_wymuszenie_checkStateChanged(const Qt::CheckState &arg1);
 
@@ -52,13 +51,15 @@ private:
     QTimer triggerImpulseStart;
     QTimer triggerImpulseDuration;
     QElapsedTimer measurementTimer;
-    void generateChart();
+    Chart generateChart(const QString& title, const QString& axisXText, const QString& axisYText,QVBoxLayout* layout, ChartStyle style, double minX, double maxX, double minY, double maxY);
     int measurementNumber = 0;
 
-    QChart *chart = nullptr;
-    QChartView *chartView = nullptr;
-    QLineSeries *series = nullptr;
-    QValueAxis *axisX = nullptr;
-    QValueAxis *axisY = nullptr;
+    std::map<ChartTypes, Chart> charts_map;
+
+    QLabel *statusZasilacz = nullptr;
+    QLabel *statusSpektrometr = nullptr;
+    QLabel *statusRLC = nullptr;
+
+    void ustawStatusUrzadzenia(QLabel *label, const QString &nazwa, bool polaczono);
 };
 #endif // MAINWINDOW_HPP

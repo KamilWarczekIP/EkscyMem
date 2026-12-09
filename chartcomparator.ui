@@ -6,13 +6,161 @@
    <rect>
     <x>0</x>
     <y>0</y>
-    <width>400</width>
-    <height>300</height>
+    <width>1150</width>
+    <height>720</height>
    </rect>
   </property>
   <property name="windowTitle">
-   <string>Dialog</string>
+   <string>Porównywarka widm i parametrów</string>
   </property>
+  <layout class="QHBoxLayout" name="horizontalLayout_main" stretch="1,3">
+   <item>
+    <layout class="QVBoxLayout" name="verticalLayout_left">
+     <item>
+      <layout class="QHBoxLayout" name="horizontalLayout_buttons">
+       <item>
+        <widget class="QPushButton" name="pushButton_openCsv">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>34</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Otwórz plik CSV...</string>
+         </property>
+        </widget>
+       </item>
+       <item>
+        <widget class="QPushButton" name="pushButton_clearAll">
+         <property name="minimumSize">
+          <size>
+           <width>0</width>
+           <height>34</height>
+          </size>
+         </property>
+         <property name="text">
+          <string>Wyczyść</string>
+         </property>
+        </widget>
+       </item>
+      </layout>
+     </item>
+     <item>
+      <widget class="QTreeWidget" name="treeWidget_files">
+       <property name="alternatingRowColors">
+        <bool>true</bool>
+       </property>
+       <property name="columnCount">
+        <number>2</number>
+       </property>
+       <column>
+        <property name="text">
+         <string>Plik / Pomiar widma</string>
+        </property>
+       </column>
+       <column>
+        <property name="text">
+         <string>RGB</string>
+        </property>
+       </column>
+      </widget>
+     </item>
+    </layout>
+   </item>
+   <item>
+    <layout class="QVBoxLayout" name="verticalLayout_right" stretch="1,0">
+     <item>
+      <widget class="QWidget" name="widget_chart_spectrum" native="true">
+       <layout class="QVBoxLayout" name="verticalLayout_chart_spectrum">
+        <property name="leftMargin">
+         <number>0</number>
+        </property>
+        <property name="topMargin">
+         <number>0</number>
+        </property>
+        <property name="rightMargin">
+         <number>0</number>
+        </property>
+        <property name="bottomMargin">
+         <number>0</number>
+        </property>
+       </layout>
+      </widget>
+     </item>
+     <item>
+      <widget class="QGroupBox" name="groupBox_details">
+       <property name="title">
+        <string>Parametry wybranego pomiaru (kliknij linię na wykresie lub pozycję na liście)</string>
+       </property>
+       <layout class="QGridLayout" name="gridLayout_details">
+        <item row="0" column="0">
+         <widget class="QLabel" name="label_selectedName">
+          <property name="font">
+           <font>
+            <bold>true</bold>
+           </font>
+          </property>
+          <property name="text">
+           <string>Wybrany pomiar: brak</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="1">
+         <widget class="QLabel" name="label_time">
+          <property name="text">
+           <string>Czas: —</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="2">
+         <widget class="QLabel" name="label_voltage">
+          <property name="text">
+           <string>Napięcie (U): —</string>
+          </property>
+         </widget>
+        </item>
+        <item row="0" column="3">
+         <widget class="QLabel" name="label_current">
+          <property name="text">
+           <string>Prąd (I): —</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="0">
+         <widget class="QLabel" name="label_nr">
+          <property name="text">
+           <string>Nr próbki: —</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="1">
+         <widget class="QLabel" name="label_reactance">
+          <property name="text">
+           <string>Reaktancja (X): —</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="2">
+         <widget class="QLabel" name="label_inductance">
+          <property name="text">
+           <string>Indukcyjność (L): —</string>
+          </property>
+         </widget>
+        </item>
+        <item row="1" column="3">
+         <widget class="QLabel" name="label_capacitance">
+          <property name="text">
+           <string>Pojemność (C): —</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </item>
+    </layout>
+   </item>
+  </layout>
  </widget>
  <resources/>
  <connections/>

@@ -15,6 +15,8 @@ qt_add_executable(EkscyMem
     spectrometerhandler.h spectrometerhandler.cpp
     chartcomparator.h chartcomparator.cpp chartcomparator.ui
     csvhandler.h csvhandler.cpp
+    Chart.h
+
 )
 
 target_include_directories(EkscyMem PRIVATE
