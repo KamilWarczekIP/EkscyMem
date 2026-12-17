@@ -1,0 +1,17 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: #f9fafb;
+    color: #111827;
+    font-family: system-ui, -apple-system, sans-serif;
+}
+
+button,
+select,
+input[type='number'] {
+    font: inherit;
+    padding: 4px 8px;
+}

@@ -1,0 +1,10 @@
+{
+"SpaProxyServer": {
+"ServerUrl": "https://localhost:34233",
+"RedirectUrl": "",
+"LaunchCommand": "npm run dev",
+"WorkingDirectory": "C:\\Users\\Lenovo\\Documents\\EkscyMem\\ExcitonViewer\\ExcitonViewer.Server\\..\\excitonviewer.client",
+"MaxTimeoutInSeconds": "120",
+"KeepRunning": "false"
+}
+}

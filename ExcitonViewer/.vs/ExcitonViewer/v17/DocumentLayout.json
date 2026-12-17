@@ -1,0 +1,95 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Lenovo\\Documents\\EkscyMem\\ExcitonViewer\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{319ECF8C-C36E-7C68-6404-1BAEDBA4BFEC}|excitonviewer.client\\excitonviewer.client.esproj|c:\\users\\lenovo\\documents\\ekscymem\\excitonviewer\\excitonviewer.client\\src\\pages\\measurementdetailpage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{319ECF8C-C36E-7C68-6404-1BAEDBA4BFEC}|excitonviewer.client\\excitonviewer.client.esproj|solutionrelative:excitonviewer.client\\src\\pages\\measurementdetailpage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{F3F669D0-DCE0-494C-AE72-9CCED3F892B8}|ExcitonViewer.Server\\ExcitonViewer.Server.csproj|c:\\users\\lenovo\\documents\\ekscymem\\excitonviewer\\excitonviewer.server\\excitonviewer.server.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|",
+      "RelativeMoniker": "D:0:0:{F3F669D0-DCE0-494C-AE72-9CCED3F892B8}|ExcitonViewer.Server\\ExcitonViewer.Server.csproj|solutionrelative:excitonviewer.server\\excitonviewer.server.csproj||{04B8AB82-A572-4FEF-95CE-5222444B6B64}|"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{319ECF8C-C36E-7C68-6404-1BAEDBA4BFEC}|excitonviewer.client\\excitonviewer.client.esproj|c:\\users\\lenovo\\documents\\ekscymem\\excitonviewer\\excitonviewer.client\\.vscode\\launch.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{319ECF8C-C36E-7C68-6404-1BAEDBA4BFEC}|excitonviewer.client\\excitonviewer.client.esproj|solutionrelative:excitonviewer.client\\.vscode\\launch.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{319ECF8C-C36E-7C68-6404-1BAEDBA4BFEC}|excitonviewer.client\\excitonviewer.client.esproj|c:\\users\\lenovo\\documents\\ekscymem\\excitonviewer\\excitonviewer.client\\src\\pages\\measurementslistpage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{319ECF8C-C36E-7C68-6404-1BAEDBA4BFEC}|excitonviewer.client\\excitonviewer.client.esproj|solutionrelative:excitonviewer.client\\src\\pages\\measurementslistpage.jsx||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 4,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "launch.json",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Documents\\EkscyMem\\ExcitonViewer\\excitonviewer.client\\.vscode\\launch.json",
+              "RelativeDocumentMoniker": "excitonviewer.client\\.vscode\\launch.json",
+              "ToolTip": "C:\\Users\\Lenovo\\Documents\\EkscyMem\\ExcitonViewer\\excitonviewer.client\\.vscode\\launch.json",
+              "RelativeToolTip": "excitonviewer.client\\.vscode\\launch.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-12-17T19:55:32.992Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "ExcitonViewer.Server",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Documents\\EkscyMem\\ExcitonViewer\\ExcitonViewer.Server\\ExcitonViewer.Server.csproj",
+              "RelativeDocumentMoniker": "ExcitonViewer.Server\\ExcitonViewer.Server.csproj",
+              "ToolTip": "C:\\Users\\Lenovo\\Documents\\EkscyMem\\ExcitonViewer\\ExcitonViewer.Server\\ExcitonViewer.Server.csproj",
+              "RelativeToolTip": "ExcitonViewer.Server\\ExcitonViewer.Server.csproj",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000758|",
+              "WhenOpened": "2026-12-17T19:51:52.007Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "MeasurementDetailPage.jsx",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Documents\\EkscyMem\\ExcitonViewer\\excitonviewer.client\\src\\pages\\MeasurementDetailPage.jsx",
+              "RelativeDocumentMoniker": "excitonviewer.client\\src\\pages\\MeasurementDetailPage.jsx",
+              "ToolTip": "C:\\Users\\Lenovo\\Documents\\EkscyMem\\ExcitonViewer\\excitonviewer.client\\src\\pages\\MeasurementDetailPage.jsx",
+              "RelativeToolTip": "excitonviewer.client\\src\\pages\\MeasurementDetailPage.jsx",
+              "ViewState": "AgIAAPoBAAAAAAAAAAAIwBUCAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-17T19:35:32.664Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "MeasurementsListPage.jsx",
+              "DocumentMoniker": "C:\\Users\\Lenovo\\Documents\\EkscyMem\\ExcitonViewer\\excitonviewer.client\\src\\pages\\MeasurementsListPage.jsx",
+              "RelativeDocumentMoniker": "excitonviewer.client\\src\\pages\\MeasurementsListPage.jsx",
+              "ToolTip": "C:\\Users\\Lenovo\\Documents\\EkscyMem\\ExcitonViewer\\excitonviewer.client\\src\\pages\\MeasurementsListPage.jsx",
+              "RelativeToolTip": "excitonviewer.client\\src\\pages\\MeasurementsListPage.jsx",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003663|",
+              "WhenOpened": "2026-12-17T19:36:23.352Z",
+              "EditorCaption": ""
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
