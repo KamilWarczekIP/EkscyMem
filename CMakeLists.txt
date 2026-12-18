@@ -16,6 +16,7 @@ qt_add_executable(EkscyMem
     chartcomparator.h chartcomparator.cpp chartcomparator.ui
     csvhandler.h csvhandler.cpp
     Chart.h
+    lcrhandler.h lcrhandler.cpp
 
 )
 
